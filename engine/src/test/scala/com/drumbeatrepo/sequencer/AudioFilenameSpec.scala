@@ -4,10 +4,7 @@ import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.prop.TableDrivenPropertyChecks
 
-class AudioFilenameSpec
-    extends AnyFunSuite
-    with Matchers
-    with TableDrivenPropertyChecks:
+class AudioFilenameSpec extends AnyFunSuite with Matchers with TableDrivenPropertyChecks:
   private val filenames = Table(
     ("name", "expected"),
     ("test/test.mp3", true),

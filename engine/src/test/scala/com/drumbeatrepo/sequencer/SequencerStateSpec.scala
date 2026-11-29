@@ -3,7 +3,7 @@ package com.drumbeatrepo.sequencer
 import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.matchers.should.Matchers.*
 
-class SequencerStateSpec extends AnyFunSuite {
+class SequencerStateSpec extends AnyFunSuite :
 
   private val initial = SequencerState.initial
 
@@ -110,4 +110,3 @@ class SequencerStateSpec extends AnyFunSuite {
 
     result.tracks.forall(!_.isSolo) shouldBe true
   }
-}

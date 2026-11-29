@@ -3,7 +3,7 @@ package com.drumbeatrepo.sequencer
 import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.matchers.should.Matchers.*
 
-class UndoRedoSpec extends AnyFunSuite {
+class UndoRedoSpec extends AnyFunSuite :
 
   private val initial = SequencerState.initial
 
@@ -39,4 +39,3 @@ class UndoRedoSpec extends AnyFunSuite {
 
     stateResult.future shouldBe Nil
   }
-}

@@ -2,7 +2,7 @@ package com.drumbeatrepo.sequencer
 
 import scala.scalajs.js
 
-final case class TrackJS(
+case class TrackJS(
     name: String,
     filename: String,
     midiNote: Option[MidiDrumType],

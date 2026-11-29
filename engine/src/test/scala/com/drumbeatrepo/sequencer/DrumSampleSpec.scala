@@ -1,13 +1,13 @@
 package com.drumbeatrepo.sequencer
 
-import com.drumbeatrepo.sequencer.DrumCategory.{Kick, Snare}
+import com.drumbeatrepo.sequencer.DrumSample.DrumCategory.{Kick, Snare}
 import com.drumbeatrepo.sequencer.MidiDrumType.{ACOUSTIC_BASS_DRUM, ACOUSTIC_SNARE, BASS_DRUM_1, CRASH_CYMBAL_1}
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 
 import scala.List
 
-class DrumSampleSpec extends AnyFlatSpec with Matchers {
+class DrumSampleSpec extends AnyFlatSpec with Matchers:
   it should "get drums samples and count drumCategories" in {
     //act
     val beats = List(Beat("techno", "techno", 128, 4, 4, 4, List(
@@ -49,4 +49,3 @@ class DrumSampleSpec extends AnyFlatSpec with Matchers {
     drumSamples.count(x => x.drumCategory == Snare) shouldBe 1
     drumSamples.count(x => x.drumCategory == Kick) shouldBe 1
   }
-}

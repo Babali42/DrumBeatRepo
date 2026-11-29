@@ -4,7 +4,7 @@ import io.circe.parser.decode
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 
-class BeatMetadataCirceSpec extends AnyFlatSpec with Matchers {
+class BeatMetadataCirceSpec extends AnyFlatSpec with Matchers :
   it should "decode valid JSON back into a BeatMetadata" in {
     // Arrange
     val json =
@@ -52,4 +52,3 @@ class BeatMetadataCirceSpec extends AnyFlatSpec with Matchers {
       BeatMetadata("Bossa Nova", "Bossa Nova", "bossa-nova/bossa-nova")
     )
   }
-}

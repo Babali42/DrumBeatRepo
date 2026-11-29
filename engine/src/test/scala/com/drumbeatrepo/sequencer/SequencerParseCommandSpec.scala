@@ -3,7 +3,7 @@ package com.drumbeatrepo.sequencer
 import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.matchers.should.Matchers.shouldBe
 
-class SequencerParseCommandSpec extends AnyFunSuite {
+class SequencerParseCommandSpec extends AnyFunSuite :
   test("ADD_TRACK command is parsed from JS") {
     // arrange
     val cmd = scala.scalajs.js.Dynamic.literal(
@@ -112,4 +112,3 @@ class SequencerParseCommandSpec extends AnyFunSuite {
     // assert
     result shouldBe Command.ToggleSoloTrack("Snare")
   }
-}
