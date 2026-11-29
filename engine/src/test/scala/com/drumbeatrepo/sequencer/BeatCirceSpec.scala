@@ -4,7 +4,7 @@ import io.circe.parser.decode
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 
-class BeatCirceSpec extends AnyFlatSpec with Matchers {
+class BeatCirceSpec extends AnyFlatSpec with Matchers :
   it should "decode valid JSON into a Beat" in {
     // Arrange
     val json =
@@ -63,34 +63,34 @@ class BeatCirceSpec extends AnyFlatSpec with Matchers {
     // Arrange
     val json =
       """ |{
-          |  "label": "Metal",
-          |  "genre": "Metal",
-          |  "bpm": 180,
-          |  "beatsPerBar": 4,
-          |  "subdivisionsPerBeat": 4,
-          |  "numberOfBar": 2,
-          |  "tracks": [
-          |    {
-          |      "name": "Snare",
-          |      "isMuted": true,
-          |      "isSolo": true,
-          |      "filename": "metal/snare.mp3",
-          |      "steps": "____X_______X___",
-          |      "midiNote": 38
-          |    },
-          |    {
-          |      "name": "Kick",
-          |      "filename": "metal/kick.mp3",
-          |      "steps": "XXXXXXXXXXXXXXXXX",
-          |      "midiNote": 36
-          |    },
-          |    {
-          |      "name": "Bass",
-          |      "filename": "metal/bass.mp3",
-          |      "steps": "XXXXXXXXXXXXXXXX"
-          |    }
-          |  ]
-          |}""".stripMargin
+        |  "label": "Metal",
+        |  "genre": "Metal",
+        |  "bpm": 180,
+        |  "beatsPerBar": 4,
+        |  "subdivisionsPerBeat": 4,
+        |  "numberOfBar": 2,
+        |  "tracks": [
+        |    {
+        |      "name": "Snare",
+        |      "isMuted": true,
+        |      "isSolo": true,
+        |      "filename": "metal/snare.mp3",
+        |      "steps": "____X_______X___",
+        |      "midiNote": 38
+        |    },
+        |    {
+        |      "name": "Kick",
+        |      "filename": "metal/kick.mp3",
+        |      "steps": "XXXXXXXXXXXXXXXXX",
+        |      "midiNote": 36
+        |    },
+        |    {
+        |      "name": "Bass",
+        |      "filename": "metal/bass.mp3",
+        |      "steps": "XXXXXXXXXXXXXXXX"
+        |    }
+        |  ]
+        |}""".stripMargin
 
     // Act
     val result = decode[Beat](json)
@@ -98,4 +98,3 @@ class BeatCirceSpec extends AnyFlatSpec with Matchers {
     // Assert
     result.isLeft shouldBe true
   }
-}
