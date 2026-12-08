@@ -20,7 +20,7 @@
                         <div class="flex" style="justify-content: space-between">
                           <div class="flex">
                             <input type="radio" formControlName="selectedSample" [value]="sample">
-                            <div>{{ sample.name }}</div>
+                            <div (mousedown)="audioEngine.playTrackInFolder(sample.filename)">{{ sample.name }}</div>
                           </div>
                           <!-- TODO : remove style by creating a stylesheet for this modal-->
                           <div style="margin-right: 15px">{{ sample.filename.split("/")[0] }}</div>

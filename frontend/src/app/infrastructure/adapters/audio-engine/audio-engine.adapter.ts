@@ -164,6 +164,19 @@ export class AudioEngineAdapter implements IAudioEngine {
     bufferNode.start();
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-misused-promises
+  async playTrackInFolder(fileName: string) {
+    const sourceNode = await this.audioFilesService.getAudioBuffer(fileName).then(arrayBuffer => {
+      const node = this.context.createBufferSource();
+      node.buffer = Option.getOrThrow(arrayBuffer);
+      node.connect(this.context.destination);
+      return node;
+    });
+
+    sourceNode.connect(this.context.destination);
+    sourceNode.start();
+  }
+
   syncTracks(tracks: readonly Track[]): void {
     const oldTracks = this.tracks;
     this.tracks = tracks;
