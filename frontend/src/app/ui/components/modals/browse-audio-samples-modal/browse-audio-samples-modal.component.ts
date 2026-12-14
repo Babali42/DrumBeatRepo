@@ -57,6 +57,6 @@ export class BrowseAudioSamplesModalComponent extends BaseModalComponent<BrowseA
     }
 
     override onValidate(): void {
-        this.validate.emit(undefined);
+        this.validate.emit({sample: this.form.controls.selectedSample.value!});
     }
 }

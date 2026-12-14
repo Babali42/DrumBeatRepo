@@ -101,5 +101,5 @@
 </app-export-midi-modal>
 
 <app-browse-audio-samples-modal [isOpen]="isBrowseAudioSamplesModalOpen"
-  (close)="isBrowseAudioSamplesModalOpen = false">
+  (close)="isBrowseAudioSamplesModalOpen = false" (validate)="onAddDrumSample($event)">
 </app-browse-audio-samples-modal>

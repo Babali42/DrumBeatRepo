@@ -33,6 +33,7 @@ import { BrowseAudioSamplesModalComponent } from '../modals/browse-audio-samples
 import { SequencerService } from '../../services/sequencer/sequencer.service';
 import { BeatMetadata } from 'src/types/engine';
 import { isEnabled } from "../../../../../dev-features";
+import { BrowseAudioSamplesModalResult } from "../../../domain/browse-audio-samples-result/browse-audio-samples-result";
 
 @Component({
   selector: 'sequencer',
@@ -236,6 +237,27 @@ export class SequencerComponent implements OnInit, OnDestroy {
       downloadBlob(blob, options.filename);
     } catch (error) {
       console.error('Midi export failed:', error);
+    }
+  }
+
+  async onAddDrumSample(value: BrowseAudioSamplesModalResult): Promise<void> {
+    this.isMidiExportModalOpen = false;
+    try {
+      await this.sequencerService.dispatch(
+        {
+          payload:
+            {
+              name: value.sample.name,
+              filename: value.sample.filename,
+              steps: [],
+              midiNote: value.sample.midiNote,
+              isMuted: false,
+              isSolo: false
+            },
+          type: 'ADD_TRACK'
+      })
+    } catch (error) {
+      console.error('Add track failed:', error);
     }
   }
 
