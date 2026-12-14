@@ -12,6 +12,7 @@ export interface IAudioEngineCommands {
   readonly syncTracks: (tracks: readonly Track[]) => void;
 
   readonly playTrack: (trackName: string) => void;
+  readonly playTrackInFolder: (fileName: string) => void;
 }
 
 export interface IAudioEngineQuery {
