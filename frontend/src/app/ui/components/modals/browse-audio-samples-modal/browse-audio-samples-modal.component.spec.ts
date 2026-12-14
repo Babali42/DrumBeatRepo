@@ -3,6 +3,8 @@ import { By } from '@angular/platform-browser';
 import { provideTranslateService } from '@ngx-translate/core';
 import { SequencerService } from '../../../services/sequencer/sequencer.service';
 import { BrowseAudioSamplesModalComponent } from './browse-audio-samples-modal.component';
+import { AudioEngineAdapterFake } from "../../../../infrastructure/adapters/audio-engine/audio-engine.adapter.fake";
+import { AUDIO_ENGINE } from '../../../../infrastructure/injection-tokens/audio-engine.token';
 
 describe('BrowseAudioSamplesModalComponent', () => {
   let component: BrowseAudioSamplesModalComponent;
@@ -16,7 +18,8 @@ describe('BrowseAudioSamplesModalComponent', () => {
           lang: 'en',
           fallbackLang: 'en'
         }),
-        { provide: SequencerService, useValue: {} }
+        { provide: SequencerService, useValue: {} },
+        { provide: AUDIO_ENGINE, useClass: AudioEngineAdapterFake }
       ]
     }).compileComponents();
 
