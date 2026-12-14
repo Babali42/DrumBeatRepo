@@ -14,7 +14,7 @@ import {IAudioEngine} from "../../../../domain/ports/i-audio-engine";
     standalone: true,
     imports: [FormsModule, CommonModule, TranslatePipe, ReactiveFormsModule],
     templateUrl: "./browse-audio-samples-modal.component.html",
-    styleUrl: "../../../../../styles/modals/modal.base.scss"
+    styleUrls: ["../../../../../styles/modals/modal.base.scss", "./browse-audio-sample.component.scss"],
 })
 export class BrowseAudioSamplesModalComponent extends BaseModalComponent<BrowseAudioSamplesModalResult> implements OnChanges {
     private readonly fb = inject(FormBuilder);
@@ -44,9 +44,9 @@ export class BrowseAudioSamplesModalComponent extends BaseModalComponent<BrowseA
         SequencerEngine.getDrumSamples().then(x => this.samplesByDrumsCategory = x).catch(console.error);
       }
 
-        if (changes['isOpen']?.currentValue === false) {
-            this.form.controls.selectedSample.reset();
-        }
+      if (changes['isOpen']?.currentValue === false) {
+        this.form.controls.selectedSample.reset();
+      }
     }
 
     override options: BrowseAudioSamplesModalResult = DefaultBrowseAudioSamplesModalResult;
