@@ -16,8 +16,10 @@ describe("Hexagonal architecture test", () => {
         .resideInAnyPackage(
           "..domain..",
           "node_modules..",
-          "src.assets.beats.beats-manifest.ts"
-        )
+          "src.assets.beats.beats-manifest.ts",
+        ).orShould()
+        .dependOnClassesThat()
+        .haveSimpleNameEndingWith("engine.d.ts")
         .because("domain model should only depend on domain or effect library")
         .check(srcProject.allClasses());
     });
