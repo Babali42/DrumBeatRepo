@@ -245,15 +245,17 @@ export class SequencerComponent implements OnInit, OnDestroy {
     try {
       await this.sequencerService.dispatch(
         {
-          payload:
-            {
+          payload: {
+            track : {
+              //TODO : Handle duplicated names (here or on the scala side)
               name: value.sample.name,
               filename: value.sample.filename,
-              steps: [],
+              steps: Array<boolean>(this.beat.tracks[0].steps.steps.length).fill(false),
               midiNote: value.sample.midiNote,
               isMuted: false,
               isSolo: false
-            },
+            }
+          },
           type: 'ADD_TRACK'
       })
     } catch (error) {
