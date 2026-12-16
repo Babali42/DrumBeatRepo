@@ -243,6 +243,8 @@ export class SequencerComponent implements OnInit, OnDestroy {
   async onAddDrumSample(value: BrowseAudioSamplesModalResult): Promise<void> {
     this.isMidiExportModalOpen = false;
     try {
+      this.audioEngine.setTrack(value.sample.name, value.sample.filename)
+
       await this.sequencerService.dispatch(
         {
           payload: {

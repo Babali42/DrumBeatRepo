@@ -6,6 +6,7 @@ export interface IAudioEngineCommands {
   readonly pause: () => void;
 
   readonly setTracks : (tracks: readonly Track[]) => void;
+  readonly setTrack : (trackName: string, filename: string) => void;
 
   readonly enableStep: (trackName: string, stepIndex: StepIndex) => void;
   readonly disableStep: (trackName: string, stepIndex: StepIndex) => void;
