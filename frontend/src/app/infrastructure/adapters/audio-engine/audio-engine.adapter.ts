@@ -95,25 +95,18 @@ export class AudioEngineAdapter implements IAudioEngine {
       this.pause();
 
     this.tracks = tracks;
-    const trackNames = tracks.map(x => x.name);
 
-    const loadPromises = trackNames.map(trackName =>
-      this.audioFilesService.getAudioBuffer(tracks.find(x => x.name == trackName)!.filename).then(arrayBuffer => {
-        if (Option.isNone(arrayBuffer))
-          return;
-
-        const createNode = () => {
-          const node = this.context.createBufferSource();
-          node.buffer = Option.getOrThrow(arrayBuffer);
-          node.connect(this.context.destination);
-          return node;
-        };
-        this.trackSampleBuilderMap.set(trackName, createNode);
-      })
-    );
+    const loadPromises = tracks.map(x => this.loadTrackIntoSequencer(x.name, x.filename));
 
     Promise.all(loadPromises)
       .then(() => {
+      })
+      .catch(() => {
+      });
+  }
+
+  setTrack(trackName: string, filename: string): void {
+    this.loadTrackIntoSequencer(trackName, filename).then(() => {
       })
       .catch(() => {
       });
@@ -203,6 +196,21 @@ export class AudioEngineAdapter implements IAudioEngine {
         this.toggleStep(newTrack, oldTrack);
       }
     });
+  }
+
+  loadTrackIntoSequencer(trackName: string, filename : string) : Promise<void> {
+    return this.audioFilesService.getAudioBuffer(filename).then(arrayBuffer => {
+      if (Option.isNone(arrayBuffer))
+        return;
+
+      const createNode = () => {
+        const node = this.context.createBufferSource();
+        node.buffer = Option.getOrThrow(arrayBuffer);
+        node.connect(this.context.destination);
+        return node;
+      };
+      this.trackSampleBuilderMap.set(trackName, createNode);
+    })
   }
 
   private toggleStep(newTrack: Track, oldTrack: Track) {

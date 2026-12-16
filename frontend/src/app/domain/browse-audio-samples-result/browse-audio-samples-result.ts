@@ -1,10 +1,9 @@
-import { Mp3Filename } from "../filenames/mp3.filepath";
-import { WavFilename } from "../filenames/wav.filepath";
+import {DrumSample} from "../../../types/engine";
 
 export interface BrowseAudioSamplesModalResult {
-    readonly alreadyLoadedTracks: ReadonlyMap<string, Mp3Filename | WavFilename>
+    readonly sample: DrumSample
 }
 
 export const DefaultBrowseAudioSamplesModalResult: BrowseAudioSamplesModalResult = {
-    alreadyLoadedTracks: new Map<string, Mp3Filename | WavFilename>()
+  sample: {} as DrumSample
 }

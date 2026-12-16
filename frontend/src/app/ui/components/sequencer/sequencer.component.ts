@@ -32,7 +32,7 @@ import { BrowseAudioSamplesModalComponent } from '../modals/browse-audio-samples
 
 import { SequencerService } from '../../services/sequencer/sequencer.service';
 import { BeatMetadata } from 'src/types/engine';
-import { isEnabled } from "../../../../../dev-features";
+import { BrowseAudioSamplesModalResult } from "../../../domain/browse-audio-samples-result/browse-audio-samples-result";
 
 @Component({
   selector: 'sequencer',
@@ -55,7 +55,6 @@ export class SequencerComponent implements OnInit, OnDestroy {
   private readonly destroy$ = new Subject<void>();
   protected readonly Math = Math;
   protected readonly NumberOfSteps = NumberOfSteps;
-  protected readonly AddTrackFeatureToggle = isEnabled('showAddTrackButton');
 
   //do not undo the state inits
   readonly minHistoryLength = 1;
@@ -236,6 +235,32 @@ export class SequencerComponent implements OnInit, OnDestroy {
       downloadBlob(blob, options.filename);
     } catch (error) {
       console.error('Midi export failed:', error);
+    }
+  }
+
+  async onAddDrumSample(value: BrowseAudioSamplesModalResult): Promise<void> {
+    this.isBrowseAudioSamplesModalOpen = false;
+    try {
+      //TODO : Handle duplicated names
+
+      this.audioEngine.setTrack(value.sample.name, value.sample.filename)
+
+      await this.sequencerService.dispatch(
+        {
+          payload: {
+            track : {
+              name: value.sample.name,
+              filename: value.sample.filename,
+              steps: Array<boolean>(this.beat.tracks[0].steps.steps.length).fill(false),
+              midiNote: value.sample.midiNote,
+              isMuted: false,
+              isSolo: false
+            }
+          },
+          type: 'ADD_TRACK'
+      })
+    } catch (error) {
+      console.error('Add track failed:', error);
     }
   }
 
