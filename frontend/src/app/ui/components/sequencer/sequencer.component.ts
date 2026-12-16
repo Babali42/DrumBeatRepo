@@ -241,15 +241,16 @@ export class SequencerComponent implements OnInit, OnDestroy {
   }
 
   async onAddDrumSample(value: BrowseAudioSamplesModalResult): Promise<void> {
-    this.isMidiExportModalOpen = false;
+    this.isBrowseAudioSamplesModalOpen = false;
     try {
+      //TODO : Handle duplicated names
+
       this.audioEngine.setTrack(value.sample.name, value.sample.filename)
 
       await this.sequencerService.dispatch(
         {
           payload: {
             track : {
-              //TODO : Handle duplicated names (here or on the scala side)
               name: value.sample.name,
               filename: value.sample.filename,
               steps: Array<boolean>(this.beat.tracks[0].steps.steps.length).fill(false),
