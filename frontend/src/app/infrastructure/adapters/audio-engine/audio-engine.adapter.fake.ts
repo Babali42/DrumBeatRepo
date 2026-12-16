@@ -3,10 +3,12 @@ import {Track} from "../../../domain/track";
 import {StepIndex} from "../../../domain/step-index";
 
 export class AudioEngineAdapterFake implements IAudioEngine {
+
   disableStep(_trackName: string, _stepIndex: number): void {
     void _trackName;
     void _stepIndex;
   }
+
   enableStep(_trackName: string, _stepIndex: number): void {
     void _trackName;
     void _stepIndex;
@@ -20,6 +22,7 @@ export class AudioEngineAdapterFake implements IAudioEngine {
 
   isPlaying: boolean = false;
   hasPlayed: boolean = false;
+
   pause(): void {
   }
 
@@ -40,4 +43,8 @@ export class AudioEngineAdapterFake implements IAudioEngine {
     void _tracks;
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  setTrack(_trackName: string, _filename: string) {
+
+  }
 }
