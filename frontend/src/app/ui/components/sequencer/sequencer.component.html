@@ -39,16 +39,14 @@
       </div>
     </div>
     }
-    @if(AddTrackFeatureToggle) {
     <div class="tracks-name">
       <button class="button square-button" title="Play sample" (click)="this.addTrack()">
         <img alt="drum" [ngSrc]="`assets/images/icons/add.svg` | iconDarkMode" height="28" width="28">
       </button>
       <div class="track-name user-select-none medium">
-        Add a track
+        {{ 'add-track.button' | translate }}
       </div>
     </div>
-    }
   </div>
   <section class="tracks-container">
     @for (track of beat.tracks; track $index) {
@@ -69,13 +67,11 @@
       </div>
     </article>
     }
-    @if(AddTrackFeatureToggle) {
     <article>
       <div id="track">
-        empty
+        <--
       </div>
     </article>
-    }
   </section>
   <section class="export-button-container flex">
     <button class="button" (click)="isAudioExportModalOpen = true">{{ 'export.wavButton' | translate

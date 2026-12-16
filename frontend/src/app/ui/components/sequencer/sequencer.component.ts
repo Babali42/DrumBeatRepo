@@ -32,7 +32,6 @@ import { BrowseAudioSamplesModalComponent } from '../modals/browse-audio-samples
 
 import { SequencerService } from '../../services/sequencer/sequencer.service';
 import { BeatMetadata } from 'src/types/engine';
-import { isEnabled } from "../../../../../dev-features";
 import { BrowseAudioSamplesModalResult } from "../../../domain/browse-audio-samples-result/browse-audio-samples-result";
 
 @Component({
@@ -56,7 +55,6 @@ export class SequencerComponent implements OnInit, OnDestroy {
   private readonly destroy$ = new Subject<void>();
   protected readonly Math = Math;
   protected readonly NumberOfSteps = NumberOfSteps;
-  protected readonly AddTrackFeatureToggle = isEnabled('showAddTrackButton');
 
   //do not undo the state inits
   readonly minHistoryLength = 1;
