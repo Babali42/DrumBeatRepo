@@ -32,6 +32,8 @@
   "browse-samples-modal": {
     "title": "Selezionare un campione audio"
   },
+  "play-sample": "Riproduci campione",
+  "fork-github": "Crea un fork su GitHub",
   "add-track": {
     "button": "Add a track",
     "title": "Selezionare un campione audio"

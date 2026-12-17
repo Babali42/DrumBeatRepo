@@ -32,6 +32,8 @@
   "browse-samples-modal": {
     "title": "オーディオサンプルを選択"
   },
+  "play-sample": "サンプルを再生",
+  "fork-github": "GitHubでフォーク",
   "add-track": {
     "button": "Add a track",
     "title": "オーディオサンプルを選択"

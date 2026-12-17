@@ -32,6 +32,8 @@
   "browse-samples-modal": {
     "title": "اختر عينة صوتية"
   },
+  "play-sample": "تشغيل العينة",
+  "fork-github": "أنشئ فرعًا على GitHub",
   "add-track": {
     "button": "Add a track",
     "title": "اختر عينة صوتية"
