@@ -32,6 +32,8 @@
   "browse-samples-modal": {
     "title": "Sélectionner un sample audio"
   },
+  "play-sample": "Jouer le sample",
+  "fork-github": "Forkez-moi sur GitHub !",
   "MidiDrumType": {
     "35": "Grosse caisse acoustique",
     "36": "Grosse caisse",
