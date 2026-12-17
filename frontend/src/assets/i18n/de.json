@@ -32,6 +32,8 @@
   "browse-samples-modal": {
     "title": "Audiobeispiel auswählen"
   },
+  "play-sample": "Sample abspielen",
+  "fork-github": "Fork mich auf GitHub!",
   "add-track": {
     "button": "Add a track",
     "title": "Audiobeispiel auswählen"

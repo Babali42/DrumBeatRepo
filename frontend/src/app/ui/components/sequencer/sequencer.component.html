@@ -26,7 +26,7 @@
     @for (track of beat.tracks; track track){
     <div class="tracks-name">
       <div class="flex image-and-label">
-        <button class="button square-button" title="Play sample" (mousedown)="audioEngine.playTrack(track.name)">
+        <button class="button square-button" title="{{ 'play-sample' | translate }}" (mousedown)="audioEngine.playTrack(track.name)">
           <img alt="drum" [ngSrc]="track.midiNote | drumImage | iconDarkMode" height="28" width="28">
         </button>
         <div class="track-name user-select-none medium">
@@ -40,7 +40,7 @@
     </div>
     }
     <div class="tracks-name">
-      <button class="button square-button" title="Play sample" (click)="this.addTrack()">
+      <button class="button square-button" title="{{ 'add-track.button' | translate }}" (click)="this.addTrack()">
         <img alt="drum" [ngSrc]="`assets/images/icons/add.svg` | iconDarkMode" height="28" width="28">
       </button>
       <div class="track-name user-select-none medium">

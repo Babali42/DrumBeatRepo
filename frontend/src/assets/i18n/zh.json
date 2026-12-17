@@ -32,6 +32,8 @@
   "browse-samples-modal": {
     "title": "选择音频样本"
   },
+  "play-sample": "播放采样",
+  "fork-github": "在 GitHub 上创建复刻",
   "add-track": {
     "button": "Add a track",
     "title": "选择音频样本"

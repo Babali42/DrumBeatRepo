@@ -1,5 +1,10 @@
 <ngx-loading-bar></ngx-loading-bar>
 
+<a class="github-fork-ribbon" href="https://www.github.com/babali42/drumbeatrepo"
+  [attr.data-ribbon]="'fork-github' | translate" [attr.title]="'fork-github' | translate">
+  {{ 'fork-github' | translate }}
+</a>
+
 <ng-template #libraryControls>
   <div class="library-controls">
     <app-select-input [elements]="sequencerService.genresLabel"
