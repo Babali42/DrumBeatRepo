@@ -11,8 +11,6 @@ import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 
 import scala.List
-import java.util.UUID
-import com.drumbeatrepo.TestUUIDGenerator
 
 class DrumSampleSpec extends AnyFlatSpec with Matchers:
   it should "get drums samples and count drumCategories" in {
@@ -25,20 +23,24 @@ class DrumSampleSpec extends AnyFlatSpec with Matchers:
         4,
         4,
         4,
-        List(
-          Track(
-            TestUUIDGenerator.generate(),
-            "kick",
-            AudioFilename(""),
+        Map(
+          (
             "",
-            Some(BASS_DRUM_1)
+            Track(
+              "kick",
+              AudioFilename(""),
+              "",
+              Some(BASS_DRUM_1)
+            )
           ),
-          Track(
-            TestUUIDGenerator.generate(),
-            "snare",
-            AudioFilename(""),
+          (
             "",
-            Some(ACOUSTIC_SNARE)
+            Track(
+              "snare",
+              AudioFilename(""),
+              "",
+              Some(ACOUSTIC_SNARE)
+            )
           )
         )
       ),
@@ -49,13 +51,15 @@ class DrumSampleSpec extends AnyFlatSpec with Matchers:
         4,
         4,
         4,
-        List(
-          Track(
-            TestUUIDGenerator.generate(),
-            "kick",
-            AudioFilename(""),
+        Map(
+          (
             "",
-            Some(ACOUSTIC_BASS_DRUM)
+            Track(
+              "kick",
+              AudioFilename(""),
+              "",
+              Some(ACOUSTIC_BASS_DRUM)
+            )
           )
         )
       )
@@ -77,20 +81,24 @@ class DrumSampleSpec extends AnyFlatSpec with Matchers:
         4,
         4,
         4,
-        List(
-          Track(
-            TestUUIDGenerator.generate(),
-            "kick",
-            AudioFilename(""),
+        Map(
+          (
             "",
-            Some(BASS_DRUM_1)
+            Track(
+              "kick",
+              AudioFilename(""),
+              "",
+              Some(BASS_DRUM_1)
+            )
           ),
-          Track(
-            TestUUIDGenerator.generate(),
-            "snare",
-            AudioFilename(""),
+          (
             "",
-            Some(ACOUSTIC_SNARE)
+            Track(
+              "snare",
+              AudioFilename(""),
+              "",
+              Some(ACOUSTIC_SNARE)
+            )
           )
         )
       ),
@@ -101,13 +109,15 @@ class DrumSampleSpec extends AnyFlatSpec with Matchers:
         4,
         4,
         4,
-        List(
-          Track(
-            TestUUIDGenerator.generate(),
-            "cymbal",
-            AudioFilename(""),
+        Map(
+          (
             "",
-            Some(CRASH_CYMBAL_1)
+            Track(
+              "cymbal",
+              AudioFilename(""),
+              "",
+              Some(CRASH_CYMBAL_1)
+            )
           )
         )
       )
@@ -129,20 +139,24 @@ class DrumSampleSpec extends AnyFlatSpec with Matchers:
         4,
         4,
         4,
-        List(
-          Track(
-            TestUUIDGenerator.generate(),
-            "kick",
-            AudioFilename("techno/kick.mp3"),
+        Map(
+          (
             "",
-            Some(BASS_DRUM_1)
+            Track(
+              "kick",
+              AudioFilename("techno/kick.mp3"),
+              "",
+              Some(BASS_DRUM_1)
+            )
           ),
-          Track(
-            TestUUIDGenerator.generate(),
-            "snare",
-            AudioFilename("techno/snare.mp3"),
+          (
             "",
-            Some(ACOUSTIC_SNARE)
+            Track(
+              "snare",
+              AudioFilename("techno/snare.mp3"),
+              "",
+              Some(ACOUSTIC_SNARE)
+            )
           )
         )
       ),
@@ -153,13 +167,15 @@ class DrumSampleSpec extends AnyFlatSpec with Matchers:
         4,
         4,
         4,
-        List(
-          Track(
-            TestUUIDGenerator.generate(),
-            "kick",
-            AudioFilename("techno/kick.mp3"),
+        Map(
+          (
             "",
-            Some(BASS_DRUM_1)
+            Track(
+              "kick",
+              AudioFilename("techno/kick.mp3"),
+              "",
+              Some(BASS_DRUM_1)
+            )
           )
         )
       )

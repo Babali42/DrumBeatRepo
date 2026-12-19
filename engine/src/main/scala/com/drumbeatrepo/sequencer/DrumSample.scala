@@ -35,9 +35,9 @@ object DrumSample:
     val samples = for {
       beat <- beats
       track <- beat.tracks
-      midiNote <- track.midiNote
+      midiNote <- track._2.midiNote
       category <- midiDrumTypeToDrumCategoryMap.get(midiNote)
-    } yield DrumSample(track.name, track.filename, midiNote, category)
+    } yield DrumSample(track._2.name, track._2.filename, midiNote, category)
     samples.distinct
   }
 

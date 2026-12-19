@@ -1,5 +1,4 @@
 package com.drumbeatrepo.sequencer
-
 import io.circe.Decoder
 import io.circe.generic.semiauto.deriveDecoder
 
@@ -10,7 +9,7 @@ final case class Beat(
     beatsPerBar: Int,
     subdivisionsPerBeat: Int,
     numberOfBar: Int,
-    tracks: List[Track]
+    tracks: Map[String, Track]
 )
 
 given Decoder[Beat] = deriveDecoder[Beat]

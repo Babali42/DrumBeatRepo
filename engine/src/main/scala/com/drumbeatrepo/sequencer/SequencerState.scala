@@ -25,16 +25,16 @@ final case class SequencerState(
           beat.label,
           beat.tracks.map(x =>
             TrackJS(
-              x.name,
-              x.filename.value,
-              x.midiNote,
-              x.steps.toCharArray
+              x._2.name,
+              x._2.filename.value,
+              x._2.midiNote,
+              x._2.steps.toCharArray
                 .map(c => if c == 'X' then Velocity.Normal else Velocity.None)
                 .toList,
-              x.isMuted.getOrElse(false),
-              x.isSolo.getOrElse(false)
+              x._2.isMuted.getOrElse(false),
+              x._2.isSolo.getOrElse(false)
             )
-          ),
+          ).toList,
           beat.bpm,
           beat.beatsPerBar,
           beat.subdivisionsPerBeat,
