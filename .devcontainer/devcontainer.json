@@ -5,7 +5,7 @@
   "features": {
     "ghcr.io/devcontainers-extra/features/angular-cli:2": {}
   },
-  "postCreateCommand": "npm install && bash /workspace/.devcontainer/install-chrome.sh",
+  "postCreateCommand": "npm ci && bash /workspace/.devcontainer/install-chrome.sh",
   "remoteEnv": {
     "CHROME_BIN": "/usr/bin/chromium"
   },
