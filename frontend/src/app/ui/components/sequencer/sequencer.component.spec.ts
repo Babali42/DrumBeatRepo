@@ -242,7 +242,7 @@ describe('SequencerComponent', () => {
     expect(redoButton.nativeElement.disabled).toBeFalse();
   });
 
-  it('Should disable solo buttons when another track is muted', async () => {
+  it('Should disable solo buttons when any track is muted', async () => {
     const playButton = fixture.debugElement.query(
       By.css('button.play-pause-button')
     );
@@ -255,7 +255,9 @@ describe('SequencerComponent', () => {
         By.css('.mute-solo button:nth-child(2)')
       );
 
-    expect(soloButtons()[1].nativeElement.disabled).toBeFalse();
+    soloButtons().forEach(button => {
+      expect(button.nativeElement.disabled).toBeFalse();
+    });
 
     const trackName = component.beat.tracks[0].name;
 
@@ -267,7 +269,9 @@ describe('SequencerComponent', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(soloButtons()[1].nativeElement.disabled).toBeTrue();
+    soloButtons().forEach(button => {
+      expect(button.nativeElement.disabled).toBeTrue();
+    });
 
     await service.dispatch({
       type: 'TOGGLE_MUTE_TRACK',
@@ -277,7 +281,9 @@ describe('SequencerComponent', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(soloButtons()[1].nativeElement.disabled).toBeFalse();
+    soloButtons().forEach(button => {
+      expect(button.nativeElement.disabled).toBeFalse();
+    });
   });
 
   describe('play and pause buttons', () => {

@@ -210,9 +210,9 @@ export class SequencerComponent implements OnInit, OnDestroy {
   toggleMuteTrack = (trackName: string) => void this.sequencerService.dispatch({ type: 'TOGGLE_MUTE_TRACK', payload: { trackName } });
 
   toggleSoloTrack = (trackName: string) => void this.sequencerService.dispatch({ type: 'TOGGLE_SOLO_TRACK', payload: { trackName } });
-  isOtherTrackMuted(trackName: string): boolean {
+  isAnyTrackMuted(): boolean {
     return this.beat.tracks.some(
-      track => track.name !== trackName && track.isMuted
+      track => track.isMuted
     );
   }
 

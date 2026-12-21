@@ -38,7 +38,7 @@
         <button class="button"
         [ngClass]="track.isSolo ? 'solo' : ''"
         (click)="toggleSoloTrack(track.name)"
-        [disabled]="!this.audioEngine.hasPlayed || (!track.isSolo && isOtherTrackMuted(track.name))">S</button>
+        [disabled]="!this.audioEngine.hasPlayed || (!track.isSolo && isAnyTrackMuted())">S</button>
       </div>
     </div>
     }
