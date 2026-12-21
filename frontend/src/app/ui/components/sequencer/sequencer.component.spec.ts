@@ -242,6 +242,44 @@ describe('SequencerComponent', () => {
     expect(redoButton.nativeElement.disabled).toBeFalse();
   });
 
+  it('Should disable solo buttons when another track is muted', async () => {
+    const playButton = fixture.debugElement.query(
+      By.css('button.play-pause-button')
+    );
+
+    playButton.nativeElement.click();
+    fixture.detectChanges();
+
+    const soloButtons = () =>
+      fixture.debugElement.queryAll(
+        By.css('.mute-solo button:nth-child(2)')
+      );
+
+    expect(soloButtons()[1].nativeElement.disabled).toBeFalse();
+
+    const trackName = component.beat.tracks[0].name;
+
+    await service.dispatch({
+      type: 'TOGGLE_MUTE_TRACK',
+      payload: { trackName }
+    });
+
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(soloButtons()[1].nativeElement.disabled).toBeTrue();
+
+    await service.dispatch({
+      type: 'TOGGLE_MUTE_TRACK',
+      payload: { trackName }
+    });
+
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(soloButtons()[1].nativeElement.disabled).toBeFalse();
+  });
+
   describe('play and pause buttons', () => {
     const fullStrengthColor = 'rgb(0, 0, 0)';
     const root = document.documentElement;

@@ -35,7 +35,10 @@
       </div>
       <div class="flex mute-solo">
         <button class="button" [ngClass]="track.isMuted ? 'mute' : ''" (click)="toggleMuteTrack(track.name)" [disabled]="!this.audioEngine.hasPlayed">M</button>
-        <button class="button" [ngClass]="track.isSolo ? 'solo' : ''" (click)="toggleSoloTrack(track.name)" [disabled]="!this.audioEngine.hasPlayed">S</button>
+        <button class="button"
+        [ngClass]="track.isSolo ? 'solo' : ''"
+        (click)="toggleSoloTrack(track.name)"
+        [disabled]="!this.audioEngine.hasPlayed || (!track.isSolo && isOtherTrackMuted(track.name))">S</button>
       </div>
     </div>
     }
