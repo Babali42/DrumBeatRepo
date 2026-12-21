@@ -234,6 +234,16 @@
       "contributions": [
         "audio"
       ]
+    },
+    {
+      "login": "wadgaonkarrutuja43-bot",
+      "name": "wadgaonkarrutuja43-bot",
+      "avatar_url": "https://avatars.githubusercontent.com/u/229452980?v=4",
+      "profile": "https://github.com/wadgaonkarrutuja43-bot",
+      "contributions": [
+        "code",
+        "test"
+      ]
     }
   ]
 }
