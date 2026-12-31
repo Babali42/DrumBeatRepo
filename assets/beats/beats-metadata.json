@@ -45,6 +45,11 @@
         "label": "OffBeat clap"
     },
     {
+        "filename": "house/house",
+        "genre": "House",
+        "label": "Classic house"
+    },
+    {
         "filename": "hardcore-techno/gabber",
         "genre": "Hardcore Techno",
         "label": "Gabber"

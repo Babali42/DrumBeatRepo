@@ -1,0 +1,47 @@
+{
+  "label": "Classic house",
+  "genre": "House",
+  "bpm": 128,
+  "beatsPerBar": 4,
+  "numberOfBar": 1,
+  "subdivisionsPerBeat": 4,
+  "tracks": [
+    {
+      "name": "Tom",
+      "filename": "jul/tom.mp3",
+      "isMuted": true,
+      "steps": "X  X  X  X  X X ",
+      "midiNote": 47
+    },
+    {
+      "name": "Open hats",
+      "filename": "ebm/open-hihat.wav",
+      "steps": "  X   X   X   X ",
+      "midiNote": 46
+    },
+    {
+      "name": "Clap",
+      "filename": "gabber/clap.wav",
+      "steps": "    X       X   ",
+      "midiNote": 39
+    },
+    {
+      "name": "Hats",
+      "filename": "techno/hat.wav",
+      "steps": "XX XXX XXX XXX X",
+      "midiNote": 42
+    },
+    {
+      "name": "Snare",
+      "filename": "techno/snare.wav",
+      "steps": "                ",
+      "midiNote": 38
+    },
+    {
+      "name": "Kick",
+      "filename": "techno/kick.wav",
+      "steps": "X   X   X   X   ",
+      "midiNote": 36
+    }
+  ]
+}
